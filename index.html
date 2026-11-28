@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Direct - Chat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <aside class="sidebar">
+            <h1 class="logo">Instagram</h1>
+
+            <nav class="menu">
+                <a href="#">⌂ <span>Início</span></a>
+                <a href="#">⌕ <span>Pesquisar</span></a>
+                <a href="#">♡ <span>Notificações</span></a>
+                <a href="#">✉ <span>Mensagens</span></a>
+                <a href="#">◎ <span>Explorar</span></a>
+                <a href="#">☰ <span>Mais</span></a>
+            </nav>
+
+            <div class="perfil">
+                <div class="avatar">U</div>
+                <div>
+                    <strong>Seu perfil</strong>
+                    <small>Conectado ao chat</small>
+                </div>
+            </div>
+        </aside>
+
+        <section class="conversas">
+            <div class="conversas-topo">
+                <h2>Mensagens</h2>
+                <span>✎</span>
+            </div>
+
+            <input type="text" class="pesquisa"
+                   placeholder="Pesquisar">
+
+            <div class="usuario">
+                <div class="avatar avatar-roxo">C</div>
+                <div class="usuario-info">
+                    <strong>Chat em grupo</strong>
+                    <small>Conversa em tempo real</small>
+                </div>
+                <span class="online"></span>
+            </div>
+        </section>
+
+        <main class="chat">
+
+            <header class="chat-header">
+                <div class="avatar avatar-roxo">C</div>
+
+                <div>
+                    <strong>Chat em grupo</strong>
+                    <small>Mensagens em tempo real</small>
+                </div>
+            </header>
+
+            <div class="chat-conteudo">
+
+                <div class="boas-vindas" id="boasVindas">
+                    <div class="avatar avatar-grande">C</div>
+                    <h2>Bem-vindo ao Direct!</h2>
+                    <p>Envie uma mensagem para começar a conversar.</p>
+                </div>
+
+                <ul id="mensagens"></ul>
+
+            </div>
+
+            <form id="formulario" class="formulario">
+
+                <input
+                    type="text"
+                    id="nome"
+                    placeholder="Seu nome"
+                    autocomplete="off"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="mensagem"
+                    placeholder="Envie uma mensagem..."
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit">Enviar</button>
+
+            </form>
+
+        </main>
+
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+
+    <script>
+        // Conexão com o servidor
+        const socket = io();
+
+        // Selecionar os elementos
+        const nomeInput = document.getElementById('nome');
+        const mensagemInput = document.getElementById('mensagem');
+        const mensagens = document.getElementById('mensagens');
+        const formulario = document.getElementById('formulario');
+        const boasVindas = document.getElementById('boasVindas');
+
+        let meuNome = '';
+
+        // Enviar mensagens
+        formulario.addEventListener('submit', event => {
+
+            event.preventDefault();
+
+            const nome = nomeInput.value.trim();
+            const mensagem = mensagemInput.value.trim();
+
+            if (!nome || !mensagem) {
+                return;
+            }
+
+            meuNome = nome;
+
+            socket.emit('chat message', {
+                nome: nome,
+                mensagem: mensagem
+            });
+
+            mensagemInput.value = '';
+            mensagemInput.focus();
+
+            nomeInput.disabled = true;
+        });
+
+        // Receber mensagens
+        socket.on('chat message', dados => {
+
+            // Esconder a apresentação inicial
+            boasVindas.style.display = 'none';
+
+            // Criar mensagem
+            const lista = document.createElement('li');
+
+            // Identificar quem enviou
+            if (dados.nome === meuNome) {
+                lista.classList.add('minha-mensagem');
+            } else {
+                lista.classList.add('outra-mensagem');
+            }
+
+            // Nome do usuário
+            const nome = document.createElement('strong');
+            nome.textContent = dados.nome;
+
+            // Texto da mensagem
+            const texto = document.createElement('p');
+            texto.textContent = dados.mensagem;
+
+            lista.appendChild(nome);
+            lista.appendChild(texto);
+
+            // Adicionar na tela
+            mensagens.appendChild(lista);
+
+            // Rolar até a última mensagem
+            mensagens.scrollTop = mensagens.scrollHeight;
+
+        });
+
+        // Verificar erros de conexão
+        socket.on('connect_error', erro => {
+            console.error('Erro de conexão:', erro);
+        });
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,383 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000;
+    color: #f5f5f5;
+    font-family: Arial, Helvetica, sans-serif;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.container {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+}
+
+/* MENU LATERAL */
+
+.sidebar {
+    width: 230px;
+    min-width: 230px;
+    border-right: 1px solid #262626;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    font-family: cursive;
+    font-size: 28px;
+    margin-bottom: 45px;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 23px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: 0.3s;
+}
+
+.menu a span {
+    font-size: 15px;
+}
+
+.menu a:hover {
+    color: #c13584;
+    transform: translateX(5px);
+}
+
+.perfil {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.perfil small,
+.usuario-info small {
+    display: block;
+    color: #999;
+    margin-top: 5px;
+    font-size: 12px;
+}
+
+/* AVATARES */
+
+.avatar {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #feda75, #d62976, #962fbf);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 18px;
+    border: 2px solid #c13584;
+}
+
+.avatar-roxo {
+    background: linear-gradient(45deg, #833ab4, #fd1d1d);
+}
+
+.avatar-grande {
+    width: 90px;
+    height: 90px;
+    font-size: 35px;
+    margin: auto;
+}
+
+/* CONVERSAS */
+
+.conversas {
+    width: 320px;
+    min-width: 250px;
+    border-right: 1px solid #262626;
+    padding: 25px 18px;
+}
+
+.conversas-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.conversas-topo h2 {
+    font-size: 21px;
+}
+
+.conversas-topo span {
+    font-size: 24px;
+}
+
+.pesquisa {
+    width: 100%;
+    padding: 13px;
+    background: #262626;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    outline: none;
+    margin-bottom: 25px;
+}
+
+.usuario {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 5px;
+    border-radius: 10px;
+}
+
+.usuario:hover {
+    background: #1a1a1a;
+}
+
+.usuario-info {
+    flex: 1;
+}
+
+.online {
+    width: 9px;
+    height: 9px;
+    background: #00c853;
+    border-radius: 50%;
+}
+
+/* CHAT */
+
+.chat {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-header {
+    height: 75px;
+    min-height: 75px;
+    border-bottom: 1px solid #262626;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 25px;
+}
+
+.chat-header strong {
+    font-size: 15px;
+}
+
+.chat-header small {
+    display: block;
+    color: #999;
+    margin-top: 5px;
+}
+
+/* ÁREA DAS MENSAGENS */
+
+.chat-conteudo {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    overflow: hidden;
+}
+
+.boas-vindas {
+    margin: auto;
+    text-align: center;
+    color: white;
+    flex-shrink: 0;
+}
+
+.boas-vindas h2 {
+    font-size: 19px;
+    margin: 15px 0 8px;
+}
+
+.boas-vindas p {
+    color: #999;
+    font-size: 13px;
+}
+
+/* LISTA DE MENSAGENS */
+
+#mensagens {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+#mensagens li {
+    max-width: 65%;
+    padding: 12px 17px;
+    border-radius: 20px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+#mensagens li strong {
+    display: block;
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+#mensagens li p {
+    line-height: 1.4;
+}
+
+.outra-mensagem {
+    align-self: flex-start;
+    background: #262626;
+    border-bottom-left-radius: 5px !important;
+}
+
+.minha-mensagem {
+    align-self: flex-end;
+    background: linear-gradient(135deg, #833ab4, #c13584, #e1306c);
+    border-bottom-right-radius: 5px !important;
+}
+
+/* FORMULÁRIO */
+
+.formulario {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 15px 20px 20px;
+    padding: 8px 12px;
+    border: 1px solid #444;
+    border-radius: 30px;
+    background: #121212;
+}
+
+.formulario input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    padding: 12px;
+    min-width: 0;
+}
+
+#nome {
+    width: 110px;
+    border-right: 1px solid #444;
+}
+
+#mensagem {
+    flex: 1;
+}
+
+.formulario button {
+    background: linear-gradient(45deg, #833ab4, #e1306c);
+    border: none;
+    border-radius: 20px;
+    color: white;
+    padding: 11px 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.formulario button:hover {
+    opacity: 0.8;
+}
+
+/* ROLAGEM */
+
+#mensagens::-webkit-scrollbar {
+    width: 5px;
+}
+
+#mensagens::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 10px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 800px) {
+    .sidebar {
+        width: 75px;
+        min-width: 75px;
+        padding: 25px 15px;
+    }
+
+    .logo {
+        font-size: 0;
+        margin-bottom: 40px;
+    }
+
+    .logo::first-letter {
+        font-size: 25px;
+    }
+
+    .menu a span,
+    .perfil {
+        display: none;
+    }
+
+    .conversas {
+        width: 230px;
+        min-width: 200px;
+    }
+}
+
+@media (max-width: 550px) {
+    .sidebar,
+    .conversas {
+        display: none;
+    }
+
+    .chat-header {
+        padding: 12px;
+    }
+
+    .formulario {
+        margin: 10px;
+        gap: 5px;
+    }
+
+    #nome {
+        width: 75px;
+        padding: 8px 4px;
+        font-size: 11px;
+    }
+
+    #mensagem {
+        font-size: 12px;
+        padding: 8px 4px;
+    }
+
+    .formulario button {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    #mensagens li {
+        max-width: 85%;
+    }
+}
